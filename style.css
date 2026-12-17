@@ -1,0 +1,133 @@
+:root {
+  --White: hsl(0, 100%, 100%);
+  --Purple-100: hsl(275, 100%, 97%);
+  --Purple-600: hsl(292, 16%, 49%);
+  --Purple-950: hsl(292, 42%, 14%);
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: min(8%, 2rem);
+
+  font-family: "Work Sans", sans-serif;
+  background-color: var(--Purple-100);
+  color: var(--Purple-950);
+}
+
+.bg-pattern img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: -10;
+}
+
+.faqs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: min(8%, 2rem);
+  border-radius: 1rem;
+  background-color: var(--White);
+}
+
+.title-wrapper {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.icon-star {
+  flex-shrink: 0;
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.questions-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &:not(:last-child) {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(222, 222, 222);
+  }
+
+  &.is-open {
+    .answer {
+      display: block;
+    }
+  }
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  background-color: unset;
+  text-align: left;
+}
+
+.question {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  padding-right: 0.75rem;
+}
+
+.question-header img {
+  flex-shrink: 0;
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.answer {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5em;
+  color: var(--Purple-600);
+}
+
+.attribution {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  text-align: center;
+
+  a {
+    color: hsl(228, 45%, 44%);
+  }
+}
+
+@media (min-width: 375px) {
+  body {
+    align-items: center;
+  }
+
+  .faqs-container {
+    max-width: 32rem;
+  }
+}
